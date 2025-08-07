@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bingo 1‑99 - Dé virtuel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body { font-family: sans-serif; text-align: center; padding: 2em; }
+    button { padding: 0.7em 1.5em; font-size: 1.2em; margin: 0.5em; }
+    #history { margin-top: 1em; max-height: 150px; overflow-y: auto; word-wrap: break-word; }
+</style>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+      let sac = Array.from({ length: 99 }, (_, i) => i + 1);
+      const current = document.getElementById('current');
+      const historyEl = document.getElementById('history');
+ 
+      document.getElementById('drawBtn').onclick = () => {
+        if (!sac.length) { alert("Tous les numéros ont été tirés !"); return; }
+        const idx = Math.floor(Math.random() * sac.length);
+        const num = sac.splice(idx, 1)[0];
+        current.textContent = num;
+        historyEl.textContent = (historyEl.textContent === "Aucun") ? num : historyEl.textContent + ", " + num;
+      };
+ 
+      document.getElementById('resetBtn').onclick = () => {
+        sac = Array.from({ length: 99 }, (_, i) => i + 1);
+        current.textContent = "—";
+        historyEl.textContent = "Aucun";
+      };
+    });
+</script>
+</head>
+<body>
+<h1>Bingo : Dé virtuel (1 à 99)</h1>
+<button id="drawBtn">Tirer un numéro</button>
+<button id="resetBtn">Réinitialiser</button>
+<p>Numéro tiré : <span id="current">—</span></p>
+<div><strong>Déjà tirés :</strong></div>
+<div id="history">Aucun</div>
+</body>
+</html>
